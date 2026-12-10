@@ -1,0 +1,11 @@
+pythia8mc>=8.315
+numpy
+pandas
+pyarrow
+scikit-learn
+xgboost
+torch
+zuko
+matplotlib
+pyyaml
+pytest

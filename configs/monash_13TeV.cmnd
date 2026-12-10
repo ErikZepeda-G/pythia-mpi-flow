@@ -1,0 +1,14 @@
+! PYTHIA 8 settings: pp at 13 TeV, non-diffractive soft QCD, Monash 2013 tune (default)
+Beams:eCM = 13000.
+SoftQCD:nonDiffractive = on
+Tune:pp = 14
+
+! Quiet output
+Next:numberCount = 0
+Next:numberShowEvent = 0
+Next:numberShowInfo = 0
+Next:numberShowProcess = 0
+Init:showChangedSettings = off
+Init:showChangedParticleData = off
+Init:showProcesses = off
+Init:showMultipartonInteractions = off
