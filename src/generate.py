@@ -6,6 +6,8 @@ and the observables used for inference:
   - meanpt_mid: average pT of those particles (NaN if nch_mid == 0)
   - n_fwd:     forward charged multiplicity in the ALICE V0 acceptance
                (V0A: 2.8 < eta < 5.1, V0C: -3.7 < eta < -1.7)
+and the impact parameter of the collision in the MPI model (bmpi, in units of
+its average for non-diffractive events), a second hidden variable.
 
 Example (from the repository root):
     python src/generate.py --config configs/monash_13TeV.cmnd \
@@ -26,7 +28,7 @@ PT_MIN_MID = 0.15  # GeV
 V0A = (2.8, 5.1)
 V0C = (-3.7, -1.7)
 
-COLUMNS = ["nmpi", "nch_mid", "meanpt_mid", "n_fwd", "n_v0a", "n_v0c", "seed"]
+COLUMNS = ["nmpi", "bmpi", "nch_mid", "meanpt_mid", "n_fwd", "n_v0a", "n_v0c", "seed"]
 
 
 def run_chunk(args):
@@ -63,8 +65,10 @@ def run_chunk(args):
                 n_v0a += 1
             elif V0C[0] < eta < V0C[1]:
                 n_v0c += 1
+        info = pythia.infoPython()
         rows[n_ok] = (
-            pythia.infoPython().nMPI(),
+            info.nMPI(),
+            info.bMPI(),
             nch,
             sum_pt / nch if nch > 0 else np.nan,
             n_v0a + n_v0c,

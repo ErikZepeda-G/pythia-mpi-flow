@@ -10,7 +10,8 @@ COLORS = {  # fixed categorical order, never cycled
     "BDT (Nch, <pT>)": "#257de0",
     "BDT (3 obs.)": "#f47230",
     "MLP classifier": "#00b894",
-    "Normalizing flow": "#f2a600",
+    "Flow 1D": "#f2a600",
+    "Flow 2D": "#ee7fac",
 }
 TEXT = "#191919"
 MUTED = "#666666"

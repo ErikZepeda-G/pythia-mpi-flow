@@ -80,4 +80,6 @@ def summary(pmf, y, name):
         "coverage_95": coverage_at(pit, 0.95),
         "mean_width_68": float(np.mean(q[0.84] - q[0.16])),
         "rmse_posterior_mean": float(np.sqrt(np.mean((posterior_mean(pmf) - y) ** 2))),
+        "bias": float(np.mean(posterior_mean(pmf) - y)),
+        "spread": float(np.std(posterior_mean(pmf) - y)),
     }

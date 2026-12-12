@@ -55,7 +55,8 @@ def main():
             preds[f"{name}|{s}"] = p
             y = preds[f"y_{s}"]
             results.append({"model": name, "sample": s,
-                            "rmse_point": float(np.sqrt(np.mean((p - y) ** 2)))})
+                            "rmse_point": float(np.sqrt(np.mean((p - y) ** 2))),
+                            "bias": float(np.mean(p - y)), "spread": float(np.std(p - y))})
         print(f"{name}: trained in {time.time() - t0:.0f} s")
 
     # 2. MLP classifier -> full discrete posterior
